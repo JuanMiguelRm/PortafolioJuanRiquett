@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block body %}
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">{{ p.short_name }}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" class="nav" aria-label="Principal">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-small" href="{{ url_for('cv') }}">Descargar CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-name" data-in style="--i:0">{{ p.name }}</p>
+        <h1 data-in style="--i:1">{{ p.headline }}</h1>
+        <p class="lead" data-in style="--i:2">{{ p.intro }}</p>
+        <div class="actions" data-in style="--i:3">
+          <a class="btn btn-primary" href="{{ url_for('cv') }}">Descargar CV</a>
+          <a class="btn btn-ghost" href="#proyectos">Ver proyectos</a>
+        </div>
+        <p class="where" data-in style="--i:4">{{ p.location }}</p>
+      </div>
+      <aside class="stack-panel" data-in style="--i:2" aria-label="Capas de tecnología con las que trabajo">
+        <h2 class="stack-title">Del código al servidor</h2>
+        <ol class="stack">
+          {% for layer, techs in stack %}
+          <li tabindex="0"><span class="layer">{{ layer }}</span><span class="techs">{{ techs }}</span></li>
+          {% endfor %}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="section">
+    <div class="container section-grid">
+      <h2>Sobre mí</h2>
+      <div class="prose">{% for para in about %}<p>{{ para }}</p>{% endfor %}</div>
+    </div>
+  </section>
+
+  <section id="experiencia" class="section">
+    <div class="container section-grid">
+      <h2>Experiencia</h2>
+      <ol class="timeline">
+        {% for j in experience %}
+        <li class="job">
+          <p class="job-when">{{ j.when }}</p>
+          <div>
+            <h3>{{ j.role }}</h3>
+            <p class="job-org">{{ j.org }}</p>
+            <ul class="points">{% for pt in j.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section id="proyectos" class="section">
+    <div class="container section-grid">
+      <h2>Proyectos</h2>
+      <div class="projects">
+        {% for pr in projects %}
+        <article class="project">
+          <div class="project-head">
+            <h3>{{ pr.title }}</h3>
+            <span class="project-year">{{ pr.year }}</span>
+          </div>
+          <p class="project-sub">{{ pr.subtitle }}</p>
+          <p>{{ pr.text }}</p>
+          <ul class="tags" aria-label="Tecnologías">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+          {% if pr.link %}<a class="link" href="{{ pr.link }}" target="_blank" rel="noopener">Ver proyecto</a>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades" class="section">
+    <div class="container section-grid">
+      <h2>Habilidades</h2>
+      <dl class="skills">
+        {% for name, items in skills %}
+        <div class="skill-row"><dt>{{ name }}</dt><dd>{{ items }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  <section id="formacion" class="section">
+    <div class="container section-grid">
+      <h2>Formación</h2>
+      <div class="edu">
+        <div>
+          <h3>Educación</h3>
+          <ul class="plain">
+            {% for e in education %}
+            <li><strong>{{ e.title }}</strong><span>{{ e.org }}</span><span>{{ e.when }}{% if e.note %} · {{ e.note }}{% endif %}</span></li>
+            {% endfor %}
+          </ul>
+          <h3 class="mt">Idiomas</h3>
+          <ul class="plain">{% for l, lvl in languages %}<li><strong>{{ l }}</strong><span>{{ lvl }}</span></li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3>Certificaciones SENA</h3>
+          <ul class="plain certs">{% for c in certs %}<li>{{ c }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section contact">
+    <div class="container section-grid">
+      <h2>Contacto</h2>
+      <div>
+        <p class="contact-lead">¿Tienes una vacante o un proyecto en mente? Escríbeme y respondo lo antes posible.</p>
+        <p class="email-line">
+          <a class="email" href="mailto:{{ p.email }}">{{ p.email }}</a>
+          <button class="copy" type="button" data-copy="{{ p.email }}">Copiar correo</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="{{ url_for('cv') }}">Descargar CV</a>
+          <a class="btn btn-ghost" href="https://wa.me/{{ p.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+          {% if p.linkedin %}<a class="btn btn-ghost" href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+          {% if p.github %}<a class="btn btn-ghost" href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        </div>
+        <p class="contact-meta">{{ p.phone }} · {{ p.location }}</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>© <span id="year">2026</span> {{ p.name }}</p><a href="#inicio">Volver arriba</a></div>
+</footer>
+{% endblock %}
